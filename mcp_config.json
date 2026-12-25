@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "gallery": {
+      "command": "node",
+      "args": [
+        "--no-warnings=ExperimentalWarning",
+        "${PLUGIN_ROOT}/server/mcp-entry.mjs"
+      ],
+      "env": {
+        "COMFYUI_GALLERY_CACHE_DIR": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

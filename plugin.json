@@ -1,0 +1,14 @@
+{
+  "name": "comfyui-gallery",
+  "displayName": "ComfyUI 图库",
+  "version": "2.0.0",
+  "description": "ComfyUI 本地出图图库与 AI 审片工作台（MCP App + 独立网页版）：SQLite FTS5 秒级检索、提示词与采样参数解析、A/B 卷帘对比、工作流拓扑图、LoRA/模型库管理与 ComfyUI 实时队列联动。",
+  "logo": "assets/logo.svg",
+  "repository": "https://github.com/SunSets44Times/dsh-comfyui-gallery",
+  "homepage": "https://github.com/SunSets44Times/dsh-comfyui-gallery",
+  "suggestedPrompts": [
+    "打开 ComfyUI 图库浏览最近生成的图片",
+    "搜索最近高评分的图库图片并总结常用底模与 LoRA",
+    "查询本机已安装的 LoRA 与模型列表"
+  ]
+}

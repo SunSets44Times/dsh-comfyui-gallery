@@ -1,67 +1,35 @@
 {
-  "name": "dsh-comfyui-gallery",
-  "version": "0.9.4",
-  "description": "ComfyUI gallery for DeepSeek Harness: browse every generated image, read its prompt, negative prompt, sampler parameters, models and LoRAs, and copy any of it back for reuse.",
+  "name": "comfyui-gallery-app",
+  "version": "2.0.0",
+  "private": true,
   "type": "module",
-  "main": "lib/index.js",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/SunSets44Times/dsh-comfyui-gallery.git"
-  },
-  "homepage": "https://github.com/SunSets44Times/dsh-comfyui-gallery#readme",
-  "bugs": {
-    "url": "https://github.com/SunSets44Times/dsh-comfyui-gallery/issues"
-  },
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": {
-      "default": "./lib/client.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "lib",
-    "scripts",
-    "cordis.patch.yml",
-    "README.md",
-    "icon.svg"
-  ],
-  "scripts": {
-    "test": "node scripts/self-test.mjs && node scripts/interrogate-test.mjs && node scripts/features-test.mjs && node scripts/analyze-test.mjs && node scripts/uploads-test.mjs && node scripts/imports-test.mjs && node scripts/history-test.mjs && node scripts/loras-test.mjs && node scripts/lora-batch-test.mjs && node scripts/delete-test.mjs && node scripts/delete-api-test.mjs && node scripts/tree-test.mjs && node scripts/workflows-test.mjs && node scripts/panel-test.mjs"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "deepseek-harness",
-    "cordis",
-    "comfyui",
-    "gallery",
-    "prompt",
-    "metadata"
-  ],
-  "meta": {
-    "title": "ComfyUI Gallery",
-    "description": "A gallery page opened from the left sidebar: every image ComfyUI produced, with its prompt, negative prompt and full sampler parameters."
-  },
-  "icon": "./icon.svg",
   "license": "MIT",
-  "dsh": {
-    "engines": {
-      "dsh": ">=0.2.0-rc.1"
-    },
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "immediately": true,
-      "inject": [
-        "@deepseek-ai/dsh-client-ui-sidebar",
-        "@deepseek-ai/dsh-client-ui-conversation"
-      ]
-    }
+  "description": "ComfyUI Local DAM & Agent Review Command Center (MCP App + Standalone Web App)",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/sync-plugin.mjs",
+    "package": "vite build && node scripts/package-plugin.mjs",
+    "typecheck": "tsc --noEmit",
+    "serve": "node --no-warnings=ExperimentalWarning server/standalone.mjs",
+    "mcp": "node --no-warnings=ExperimentalWarning server/mcp-entry.mjs",
+    "test": "node --no-warnings=ExperimentalWarning --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "vite-plugin-singlefile": "^2.2.0"
   }
 }

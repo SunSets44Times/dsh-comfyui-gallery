@@ -1,0 +1,9 @@
+{
+  "comfyRoot": "D:/ComfyUI_windows_portable/ComfyUI",
+  "roots": [
+    "D:/ComfyUI_windows_portable/ComfyUI/output"
+  ],
+  "comfyBaseUrl": "http://127.0.0.1:8188",
+  "standalonePort": 8789,
+  "python": ""
+}
